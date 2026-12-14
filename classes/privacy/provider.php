@@ -45,10 +45,10 @@ use mod_assign\privacy\assign_plugin_request_data;
  * @author     Frédéric Massart <fred@branchup.tech>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class provider implements metadataprovider,
-        \mod_assign\privacy\assignsubmission_provider,
-        \mod_assign\privacy\assignsubmission_user_provider {
-
+class provider implements
+    metadataprovider,
+    \mod_assign\privacy\assignsubmission_provider,
+    \mod_assign\privacy\assignsubmission_user_provider {
     /**
      * Return meta data about this plugin.
      *
@@ -114,8 +114,13 @@ class provider implements metadataprovider,
         if ($context->contextlevel != CONTEXT_MODULE) {
             return;
         }
-        comments_provider::get_users_in_context_from_sql($userlist, 'c', 'assignsubmission_gradereviews', 'submission_gradereviews',
-                $context->id);
+        comments_provider::get_users_in_context_from_sql(
+            $userlist,
+            'c',
+            'assignsubmission_gradereviews',
+            'submission_gradereviews',
+            $context->id
+        );
     }
 
     /**
@@ -138,8 +143,14 @@ class provider implements metadataprovider,
         $submission = $exportdata->get_pluginobject();
 
         // For the moment we are only showing the comments made by this user.
-        comments_provider::export_comments($exportdata->get_context(), $component, $commentarea, $submission->id,
-                $exportdata->get_subcontext(), $userid);
+        comments_provider::export_comments(
+            $exportdata->get_context(),
+            $component,
+            $commentarea,
+            $submission->id,
+            $exportdata->get_subcontext(),
+            $userid
+        );
     }
 
     /**
@@ -162,8 +173,11 @@ class provider implements metadataprovider,
      */
     public static function delete_submission_for_userid(assign_plugin_request_data $exportdata) {
         // Create an approved context list to delete the comments.
-        $contextlist = new \core_privacy\local\request\approved_contextlist($exportdata->get_user(), 'assignsubmission_gradereviews',
-            [$exportdata->get_context()->id]);
+        $contextlist = new \core_privacy\local\request\approved_contextlist(
+            $exportdata->get_user(),
+            'assignsubmission_gradereviews',
+            [$exportdata->get_context()->id]
+        );
         comments_provider::delete_comments_for_user($contextlist, 'assignsubmission_gradereviews', 'submission_gradereviews');
     }
 
@@ -177,9 +191,11 @@ class provider implements metadataprovider,
      * @param  assign_plugin_request_data $deletedata A class that contains the relevant information required for deletion.
      */
     public static function delete_submissions(assign_plugin_request_data $deletedata) {
-        $userlist = new \core_privacy\local\request\approved_userlist($deletedata->get_context(), 'assignsubmission_comments',
-                $deletedata->get_userids());
+        $userlist = new \core_privacy\local\request\approved_userlist(
+            $deletedata->get_context(),
+            'assignsubmission_comments',
+            $deletedata->get_userids()
+        );
         comments_provider::delete_comments_for_users($userlist, 'assignsubmission_gradereviews', 'submission_gradereviews');
     }
-
 }

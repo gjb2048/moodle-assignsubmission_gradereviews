@@ -31,7 +31,6 @@ use mod_assign\privacy\useridlist;
  * @covers \assignsubmission_comments\privacy\provider
  */
 final class provider_test extends \mod_assign\tests\provider_testcase {
-
     /**
      * Convenience function for creating feedback data.
      *
@@ -126,7 +125,7 @@ final class provider_test extends \mod_assign\tests\provider_testcase {
         $context = $assign->get_context();
 
         $studentcomment = 'Comment from user 1';
-        list($plugin, $submission, $comment) = $this->create_gradereview_submission($assign, $user1, $studentcomment);
+        [$plugin, $submission, $comment] = $this->create_gradereview_submission($assign, $user1, $studentcomment);
         $managercomment = 'From the manager';
         $this->setUser($user2);
         $comment->add($managercomment);
@@ -238,7 +237,7 @@ final class provider_test extends \mod_assign\tests\provider_testcase {
         $context = $assign->get_context();
 
         $studentcomment = 'Comment from user 1';
-        list($plugin, $submission, $comment) = $this->create_gradereview_submission($assign, $user1, $studentcomment);
+        [$plugin, $submission, $comment] = $this->create_gradereview_submission($assign, $user1, $studentcomment);
         $managercomment = 'From the manager';
         $this->setUser($user2);
         $comment->add($managercomment);
@@ -488,7 +487,6 @@ final class provider_test extends \mod_assign\tests\provider_testcase {
      * @param object $assign The assignment.
      * @param object $submission The submission.
      * @param object|null $teacher The teacher to export for, e.g. the reviewer.
-     * @param bool $asteacher Whether we export as a teacher.
      * @param array $expected Contains [[$user, 'Comment made'], ...]
      */
     protected function assert_export_comments($assign, $submission, $teacher, $expected) {

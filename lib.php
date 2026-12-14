@@ -32,8 +32,10 @@
 function assignsubmission_gradereviews_comment_validate(stdClass $options) {
     global $USER, $CFG, $DB;
 
-    if ($options->commentarea != 'submission_gradereviews' &&
-            $options->commentarea != 'submission_gradereviews_upgrade') {
+    if (
+        $options->commentarea != 'submission_gradereviews' &&
+            $options->commentarea != 'submission_gradereviews_upgrade'
+    ) {
         throw new comment_exception('invalidcommentarea');
     }
     if (!$submission = $DB->get_record('assign_submission', ['id' => $options->itemid])) {
@@ -72,8 +74,10 @@ function assignsubmission_gradereviews_comment_validate(stdClass $options) {
 function assignsubmission_gradereviews_comment_permissions(stdClass $options) {
     global $USER, $CFG, $DB;
 
-    if ($options->commentarea != 'submission_gradereviews' &&
-            $options->commentarea != 'submission_gradereviews_upgrade') {
+    if (
+        $options->commentarea != 'submission_gradereviews' &&
+            $options->commentarea != 'submission_gradereviews_upgrade'
+    ) {
         throw new comment_exception('invalidcommentarea');
     }
     if (!$submission = $DB->get_record('assign_submission', ['id' => $options->itemid])) {
@@ -91,13 +95,17 @@ function assignsubmission_gradereviews_comment_permissions(stdClass $options) {
         throw new comment_exception('invalidcontext');
     }
 
-    if ($assignment->get_instance()->teamsubmission &&
-        !$assignment->can_view_group_submission($submission->groupid)) {
+    if (
+        $assignment->get_instance()->teamsubmission &&
+        !$assignment->can_view_group_submission($submission->groupid)
+    ) {
         return ['post' => false, 'view' => false];
     }
 
-    if (!$assignment->get_instance()->teamsubmission &&
-        !$assignment->can_view_submission($submission->userid)) {
+    if (
+        !$assignment->get_instance()->teamsubmission &&
+        !$assignment->can_view_submission($submission->userid)
+    ) {
         return ['post' => false, 'view' => false];
     }
 
@@ -115,8 +123,10 @@ function assignsubmission_gradereviews_comment_permissions(stdClass $options) {
 function assignsubmission_gradereviews_comment_display($gradereviews, $options) {
     global $CFG, $DB, $USER, $COURSE;
 
-    if ($options->commentarea != 'submission_gradereviews' &&
-        $options->commentarea != 'submission_gradereviews_upgrade') {
+    if (
+        $options->commentarea != 'submission_gradereviews' &&
+        $options->commentarea != 'submission_gradereviews_upgrade'
+    ) {
         throw new comment_exception('invalidcommentarea');
     }
     if (!$submission = $DB->get_record('assign_submission', ['id' => $options->itemid])) {
@@ -146,7 +156,6 @@ function assignsubmission_gradereviews_comment_display($gradereviews, $options) 
         }
 
         foreach ($gradereviews as $gradereview) {
-
             if (has_capability('mod/assign:viewblinddetails', $context) && $USER->id != $gradereview->userid) {
                 $anonid = $assignment->get_uniqueid_for_user($gradereview->userid);
                 // Show participant information and the user's full name to users with the view blind details capability.
@@ -176,8 +185,10 @@ function assignsubmission_gradereviews_comment_display($gradereviews, $options) 
                     // Temporarily store blind-marking information for use in later comments if necessary.
                     $usermappings[$gradereview->userid] = new stdClass();
                     $usermappings[$gradereview->userid]->fullname = fullname($gradereviewer);
-                    $usermappings[$gradereview->userid]->avatar = $assignment->get_renderer()->user_picture($gradereviewer,
-                            ['size' => 18, 'link' => false]);
+                    $usermappings[$gradereview->userid]->avatar = $assignment->get_renderer()->user_picture(
+                        $gradereviewer,
+                        ['size' => 18, 'link' => false]
+                    );
                 }
 
                 /* Commenting these three next lines, the grade reviewer name should not be hidden even in blind marking.
@@ -193,8 +204,10 @@ function assignsubmission_gradereviews_comment_display($gradereviews, $options) 
     foreach ($gradereviews as &$gradereview) {
         if ($gradereview->userid != $USER->id) {
             // Check if the user is manager.
-            if (!has_capability('assign/submission:caneditreviewgrade', context_user::instance($USER->id)) &&
-                !has_capability('assign/submission:caneditreviewgrade', context_course::instance($COURSE->id))) {
+            if (
+                !has_capability('assign/submission:caneditreviewgrade', context_user::instance($USER->id)) &&
+                !has_capability('assign/submission:caneditreviewgrade', context_course::instance($COURSE->id))
+            ) {
                 $gradereview->delete = 0;
             }
         }
@@ -221,4 +234,3 @@ function assignsubmission_gradereviews_comment_add(stdClass $gradereview, stdCla
         $gradereview->commentarea = 'submission_gradereviews';
     }
 }
-

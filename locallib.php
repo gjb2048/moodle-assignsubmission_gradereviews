@@ -35,7 +35,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class assign_submission_gradereviews extends assign_submission_plugin {
-
     /**
      * Get the name of the online gradereview submission plugin
      * @return string
@@ -52,7 +51,7 @@ class assign_submission_gradereviews extends assign_submission_plugin {
      *                             set to true so they can be shown in a separate page
      * @return string
      */
-    public function view_summary(stdClass $submission, & $showviewlink) {
+    public function view_summary(stdClass $submission, &$showviewlink) {
 
         // Never show a link to view full submission.
         $showviewlink = false;
@@ -111,7 +110,7 @@ class assign_submission_gradereviews extends assign_submission_plugin {
      * @param string $log - can be appended to by the upgrade
      * @return bool was it a success? (false will trigger a rollback)
      */
-    public function upgrade_settings(context $oldcontext, stdClass $oldassignment, & $log) {
+    public function upgrade_settings(context $oldcontext, stdClass $oldassignment, &$log) {
         if ($oldassignment->assignmenttype == 'upload') {
             // Disable if allow notes was not enabled.
             if (!$oldassignment->var2) {
@@ -131,14 +130,15 @@ class assign_submission_gradereviews extends assign_submission_plugin {
      * @param string $log Record upgrade messages in the log
      * @return bool true or false - false will trigger a rollback
      */
-    public function upgrade(context $oldcontext,
-                            stdClass $oldassignment,
-                            stdClass $oldsubmission,
-                            stdClass $submission,
-                            & $log) {
+    public function upgrade(
+        context $oldcontext,
+        stdClass $oldassignment,
+        stdClass $oldsubmission,
+        stdClass $submission,
+        &$log
+    ) {
 
         if ($oldsubmission->data1 != '') {
-
             // Need to used this init() otherwise it does not have the javascript includes.
             comment::init();
 
@@ -180,8 +180,10 @@ class assign_submission_gradereviews extends assign_submission_plugin {
 
         // If student they do not show it.
         if (!empty($USER->id)) {
-            if (has_capability('assign/submission:canreviewgrade', context_user::instance($USER->id))
-                || has_capability('assign/submission:canreviewgrade', context_course::instance($COURSE->id))) {
+            if (
+                has_capability('assign/submission:canreviewgrade', context_user::instance($USER->id))
+                || has_capability('assign/submission:canreviewgrade', context_course::instance($COURSE->id))
+            ) {
                 return (!empty($CFG->usecomments));
             }
         }

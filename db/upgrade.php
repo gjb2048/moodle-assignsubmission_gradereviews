@@ -54,7 +54,6 @@ function xmldb_assignsubmission_gradereviews_upgrade($oldversion) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2016042206) {
-
         // Update all capability to new one.
         $oldcap = $DB->get_record('capabilities', ['name' => 'moodle/site:canreviewgrade']);
         $oldcap->name = 'assign/submission:canreviewgrade';
@@ -71,7 +70,6 @@ function xmldb_assignsubmission_gradereviews_upgrade($oldversion) {
     }
 
     if ($oldversion < 2016042207) {
-
         // Update all role_capability to new one.
         $oldcaps = $DB->get_records('role_capabilities', ['capability' => 'moodle/site:canreviewgrade']);
         if (!empty($oldcaps)) {
@@ -95,5 +93,3 @@ function xmldb_assignsubmission_gradereviews_upgrade($oldversion) {
 
     return true;
 }
-
-

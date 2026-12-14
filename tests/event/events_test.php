@@ -26,6 +26,7 @@
 namespace assignsubmission_gradereviews\event;
 
 use mod_assign_test_generator;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -43,7 +44,6 @@ require_once($CFG->dirroot . '/comment/lib.php');
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class events_test extends \advanced_testcase {
-
     // Use the generator helper.
     use mod_assign_test_generator;
 
